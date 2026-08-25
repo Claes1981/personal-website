@@ -130,3 +130,7 @@ permalink: /contact/
 ## Deploying
 
 The output in `_site/` is static and can be published to any static host (GitHub Pages, Netlify, Vercel, a plain web server, etc.). Build locally with `npm run build`, then deploy the contents of `_site/`.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). See the [LICENSE](LICENSE) file for details.
