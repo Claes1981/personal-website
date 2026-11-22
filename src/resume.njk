@@ -1,227 +1,143 @@
 ---
 layout: layouts/base.njk
 title: Resume
-permalink: /resume/
+tagline: Cloud Developer Student — Seeking LIA (Practical Study) Jan–Jun 2027
 ---
 
-<header class="hero">
-  {% include 'partials/hero.njk' %}
-  <nav class="social-links">
-    <a href="/">Home</a>
-    {% include 'partials/social-links.njk' %}
-  </nav>
-</header>
+<main>
+	<p class="back-link"><a href="/">Home</a></p>
+	{% include 'partials/hero.njk' %}
 
-<main class="main-content">
-  <section class="summary">
-    <h2>Professional Summary</h2>
-    <p>Cloud Developer student with over 10 years of part-time technical experience in live event production and IT infrastructure. Strong foundation in cloud technologies, containerization, and modern development practices combined with proven ability to handle complex technical setups under pressure.</p>
-    <p class="internship-notice">Looking for an internship from <strong>January 2027 – June 2027</strong> in Sweden.</p>
-  </section>
+	{% include 'partials/social-links.njk' %}
 
-  <section class="resume-section">
-    <h2>Education</h2>
-    <div class="education-item">
-      <h3><a href="https://www.molndal.se/campus-molndal/utbildningar/yrkeshogskola/it-utbildningar/cloud-developer.html" target="_blank" rel="noopener">Higher Vocational Education - Cloud Developer</a></h3>
-      <p class="institution">Campus Mölndal</p>
-      <p class="date">2025 - Present</p>
-      <p>Higher Vocational Education (Yrkeshögskola) in Cloud Development</p>
+	<h2>Summary</h2>
+	<div class="resume-section">
+		<p>
+			Cloud Developer student at Yrkeshögskolan Campus Mölndal / Yrgo, developing practical skills in
+			Azure, containerisation, and CI/CD during the education. I am seeking a 5-month LIA (practical
+			study) in cloud or platform development in the Gothenburg area from January 25 to June 11, 2027.
+		</p>
+		<p>
+			Earlier work experience includes accessibility-minded driving and assembly, where I have developed
+			care, reliability, and cooperation. My current focus is cloud development.
+		</p>
+	</div>
 
-      <h4>Completed Courses (selection):</h4>
-      <div class="course-list">
-        <div class="course">
-          <h5>Molnapplikationer fördjupning (Cloud Applications Deep Dive)</h5>
-          <p class="credits">40 credits</p>
-          <ul>
-            <li>Container-based architecture and deployment in Azure</li>
-            <li>Infrastructure as Code (IaC) and automated deployments</li>
-            <li>Advanced CI/CD pipelines and environment management</li>
-            <li>Logging, monitoring, and troubleshooting in cloud environments</li>
-            <li>Secrets and identity management in complex environments</li>
-            <li>Scalability preparation and application lifecycle management</li>
-          </ul>
+	<h2>Education</h2>
+	<div class="resume-section">
+		<h3>Yrkeshögskolan, Cloud Developer — Yrkeshögskolan Campus Mölndal / Yrgo</h3>
+		<p class="date">2026 – 2027</p>
+		<ul>
+			<li>Developing skills in .NET, C#, SQL, Linux, Bash, Docker, Kubernetes, Azure DevOps, GitHub Actions, and Git</li>
+			<li>Containerised deployments with Helm, Traefik, and Bicep</li>
+			<li>CI/CD, infrastructure-as-code, and cloud platform development</li>
+		</ul>
+	</div>
+	<div class="resume-section">
+		<h3>Electrical Engineering, BSc program, 180 ECTS — Chalmers University of Technology</h3>
+		<p class="date">2009 – 2013</p>
+		<ul>
+			<li>Completed 148.5 of 180 ECTS (no degree awarded)</li>
+			<li>Degree project: software for automated control of an industrial media-evaluation station</li>
+			<li>Machine-oriented programming course (C and assembly for 68HC12 embedded systems), 2010–2011</li>
+		</ul>
+	</div>
 
-          <div class="course-projects">
-            <h5>Projects</h5>
-            <div class="project">
-              <h6><a href="https://github.com/Claes1981/moln_fordj_inlamningsuppgifter" target="_blank" rel="noopener">CloudSoft — Job Posting Platform</a></h6>
-              <p>Full-stack job application platform with user authentication, resume uploads, and job management. Azure Cosmos DB and Blob Storage for data persistence, Docker containerization, Azure Bicep IaC provisioning, and GitHub Actions CI/CD pipeline.</p>
-            </div>
-          </div>
-        </div>
+	<h2>Work Experience</h2>
+	<div class="resume-section">
+		<h3>Accessible Transport Driver — Connect Bus</h3>
+		<p class="date">2007 – 2025 · part-time · Greater Gothenburg</p>
+		<p>
+			Transported passengers with disabilities using accessible taxi buses, providing
+			accessibility-minded and reliable transport.
+		</p>
+	</div>
+	<div class="resume-section">
+		<h3>Assembler — Learnia Bemanning</h3>
+		<p class="date">2002 – 2006 · part-time · Gothenburg</p>
+	</div>
 
-        <div class="course">
-          <h5>Grundläggande Molnapplikationer (Fundamental Cloud Applications)</h5>
-          <p class="credits">50 credits</p>
-          <ul>
-            <li>Cloud application fundamentals and Azure deployment</li>
-            <li>Infrastructure provisioning and automated deployments</li>
-          </ul>
+	<h2>Projects</h2>
+	<div class="course-projects">
+		<div class="project">
+			<h6>UrlShortener — <a href="https://github.com/Claes1981/UrlShortener" target="_blank" rel="noopener">github.com/Claes1981/UrlShortener</a></h6>
+			<p>
+				Private cloud-architecture study project. A .NET 10 ASP.NET Core minimal API with a fully
+				containerised Azure architecture. Three deployment targets: AKS with Helm, Traefik, and
+				GitHub Actions; Azure App Service with Bicep; and Azure Container Apps with Bicep. The
+				project focuses on cloud architecture and deployment; the URL-shortening feature itself is
+				not implemented.
+			</p>
+		</div>
+		<div class="project">
+			<h6><a href="https://github.com/Claes1981/moln_fordj_inlamningsuppgifter" target="_blank" rel="noopener">CloudSoft</a></h6>
+			<p>
+				YrkesHögskolan group project (course Grundläggande Molnapplikationer / Fundamental Cloud
+				Applications). A .NET 8 Web API with an Angular 21 frontend, PostgreSQL, Docker, GitHub
+				Actions, and an Azure DevOps pipeline. Containerised deployment on AKS using Helm, Traefik,
+				and Bicep.
+			</p>
+		</div>
+		<div class="project">
+			<h6>TodoApi</h6>
+			<p>
+				YrkesHögskolan group project (Test-Driven Development course). An ASP.NET Core Web API built
+				with Test-Driven Development, with a layered Core/Api.Tests architecture and GitHub Actions CI.
+			</p>
+		</div>
+		<div class="project">
+			<h6><a href="https://github.com/Claes1981/broadcast-tracking" target="_blank" rel="noopener">Broadcast Board Tracker</a></h6>
+			<p>
+				Personal project. A Python and PyQt6 desktop application for allocating digital boards at
+				chess tournaments, with SQLite storage and web scraping. Tested with pytest.
+			</p>
+		</div>
+		<div class="project">
+			<h6>SS Manhem Broadcast Pages</h6>
+			<p>
+				Local hobby project. A static site for SS Manhem chess broadcast pages using a custom Bash
+				and jq template engine with JSON-driven builds, live update support via deep merge of
+				config.json and updates.json, and reusable HTML partials.
+			</p>
+		</div>
+	</div>
 
-          <div class="course-projects">
-            <h5>Projects</h5>
-            <div class="project">
-              <h6><a href="https://github.com/Claes1981/inlamningsuppgift2" target="_blank" rel="noopener">TodoApp — Clean Architecture Todo Service</a></h6>
-              <p>Todo application built with Clean Architecture (Domain/Application/Infrastructure/Presentation layers). MongoDB data layer, Nginx reverse proxy, Azure Bastion host for secure access, Bicep + cloud-init provisioning. Full unit and infrastructure test suite.</p>
-            </div>
-            <div class="project">
-              <h6><a href="https://github.com/Claes1981/inlamningsuppgift_1" target="_blank" rel="noopener">Cloud Deployment — ASP.NET Core on Azure VM</a></h6>
-              <p>First cloud deployment project. ASP.NET Core MVC application deployed to Azure Ubuntu VM with automated provisioning scripts, .NET runtime setup, and systemd service management.</p>
-            </div>
-          </div>
-        </div>
+	<h2>Skills (developing during education)</h2>
+	<div class="skills-grid">
+		<div class="skill-category">
+			<h3>Programming Languages</h3>
+			<p>C# (main), SQL, Bash</p>
+		</div>
+		<div class="skill-category">
+			<h3>Cloud &amp; Infrastructure</h3>
+			<p>Azure, Docker, Kubernetes (AKS), Helm, Bicep, Traefik</p>
+		</div>
+		<div class="skill-category">
+			<h3>CI/CD &amp; Tools</h3>
+			<p>GitHub Actions, Azure DevOps, Git</p>
+		</div>
+		<div class="skill-category">
+			<h3>Systems</h3>
+			<p>Linux</p>
+		</div>
+	</div>
 
-        <div class="course">
-          <h5>Test och kvalitetssäkring (Testing and Quality Assurance)</h5>
-          <p class="credits">30 credits</p>
-          <ul>
-            <li>Test-Driven Development (TDD) methodology</li>
-            <li>Clean Code principles and code quality tools</li>
-            <li>Unit testing frameworks and test planning</li>
-            <li>Agile methods: SCRUM, User Cases, User Stories, and Gherkin</li>
-            <li>Code complexity analysis and design patterns</li>
-          </ul>
+	<h2>Languages</h2>
+	<div class="resume-section">
+		<ul>
+			<li>English</li>
+			<li>Swedish</li>
+			<li>German — A1 (basic phrases)</li>
+		</ul>
+	</div>
 
-          <div class="course-projects">
-            <h5>Projects</h5>
-            <div class="project">
-              <h6><a href="https://github.com/Campus-Molndal-CLO25/assignment-tdd-grupp2" target="_blank" rel="noopener">TodoApi — TDD Web API (Group Project)</a></h6>
-              <p>ASP.NET Core Web API developed entirely with Test-Driven Development. Clean layered architecture (Core/Api.Tests), comprehensive unit test coverage, and GitHub Actions CI pipeline. Group collaboration using feature branch workflow.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="course">
-          <h5>Fördjupad objektorienterad programmering i C# (Advanced OOP in C#)</h5>
-          <p class="credits">25 credits</p>
-          <ul>
-            <li>Advanced object-oriented programming in C#</li>
-            <li>Database connections and frameworks (file, memory, server databases)</li>
-            <li>Design patterns implementation and code refactoring</li>
-            <li>Code review processes and maintainability principles</li>
-            <li>AI-assisted development workflows</li>
-            <li>Agile methods: Kanban</li>
-          </ul>
-        </div>
-
-        <div class="course">
-          <h5>Konsultmässighet och kommunikation (Consulting and Communication)</h5>
-          <p class="credits">10 credits</p>
-          <ul>
-            <li>Professional consulting mindset and self-leadership</li>
-            <li>Business communication and customer meetings</li>
-            <li>Professional presentations and CV/LinkedIn development</li>
-            <li>Group development stages (IMGD model) and team dynamics</li>
-            <li>Retorik and effective communication strategies</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="resume-section">
-    <h2>Work Experience</h2>
-    <div class="experience-item">
-      <h3>IT Technician - Chess Tournaments</h3>
-      <p class="institution">Various Chess Tournaments</p>
-      <p class="date">2014 - Present (part-time)</p>
-      <p>Technical specialist for international chess tournaments, responsible for live streaming infrastructure and electronic chess equipment. Approximately 10 assignments per year (weekends and one-week events).</p>
-
-      <h4>Key Responsibilities:</h4>
-      <ul>
-        <li>Produced live video streams to YouTube and Twitch featuring chess commentators and player footage</li>
-        <li>Managed electronic chessboards and real-time move transmission to internet platforms</li>
-        <li>Configured and maintained streaming equipment and network infrastructure</li>
-        <li>Troubleshot technical issues during live events under time pressure</li>
-        <li>Coordinated with tournament organizers and commentators on technical requirements</li>
-      </ul>
-
-      <h4>Technologies:</h4>
-      <ul>
-        <li>YouTube Live & Twitch streaming platforms</li>
-        <li>Electronic chessboards and move transmission systems</li>
-        <li>Video production and streaming software</li>
-        <li>Network configuration and troubleshooting</li>
-      </ul>
-
-      <h4>Selected Work:</h4>
-      <ul>
-        <li><a href="https://youtube.com/playlist?list=PLBL8_dGimOuo-G9cuRs0DkVZ1ymDR2hnH" target="_blank" rel="noopener">53rd Rilton Cup</a> — broadcast with commentators and player footage (YouTube)</li>
-        <li><a href="https://youtube.com/playlist?list=PLNbcYATFyjkk" target="_blank" rel="noopener">Jönköping Chess Festival 2026</a> — electronic board broadcast and video coverage (YouTube)</li>
-        <li><a href="https://lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2026/1X75mYa7" target="_blank" rel="noopener">Tepe Sigeman & Co 2026</a> — live electronic board broadcast to Lichess featuring five-time World Champion Magnus Carlsen and several other world-class players</li>
-        <li><a href="https://www.ssmanhem.se/broadcast/wccom/26/" target="_blank" rel="noopener">West Coast Chess Open by Mediegymnasiet 2026</a> — electronic board broadcast and video coverage</li>
-        <li><a href="https://www.ssmanhem.se/broadcast/damallsv/26/" target="_blank" rel="noopener">Damallsvenskan 2026</a> — electronic board broadcast and video coverage</li>
-        <li><a href="https://www.ssmanhem.se/partisandning-over-internet/" target="_blank" rel="noopener">Partisändning över internet</a> — documentation on electronic chess board tournament broadcasting</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="resume-section">
-    <h2>Technical Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-category">
-        <h4>Cloud & DevOps</h4>
-        <ul>
-          <li>Azure cloud platform</li>
-          <li>Containerization (Docker)</li>
-          <li>Infrastructure as Code (IaC)</li>
-          <li>CI/CD pipelines</li>
-          <li>Logging & monitoring</li>
-        </ul>
-      </div>
-
-      <div class="skill-category">
-        <h4>Programming</h4>
-        <ul>
-          <li>C# & .NET</li>
-          <li>Object-Oriented Programming</li>
-          <li>Database frameworks</li>
-          <li>Design patterns</li>
-        </ul>
-      </div>
-
-      <div class="skill-category">
-        <h4>Testing & Quality</h4>
-        <ul>
-          <li>Test-Driven Development (TDD)</li>
-          <li>Unit testing</li>
-          <li>Clean Code principles</li>
-          <li>Code quality tools</li>
-          <li>Agile methodologies (SCRUM, Kanban)</li>
-        </ul>
-      </div>
-
-      <div class="skill-category">
-        <h4>Tools & Platforms</h4>
-        <ul>
-          <li>Git version control</li>
-          <li>YouTube Live & Twitch</li>
-          <li>Video streaming equipment</li>
-          <li>Network troubleshooting</li>
-          <li>AI-assisted development</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="resume-section">
-    <h2>Personal Projects</h2>
-    <div class="project">
-      <h3><a href="https://github.com/Claes1981/broadcast-tracking" target="_blank" rel="noopener">Broadcast Board Tracker</a></h3>
-      <p>Python/PyQt6 desktop application for tracking digital board assignments in chess tournaments. Features automatic board allocation algorithm, web scraping integration with the Swedish Chess Federation, SQLite persistence, and CSV/JSON export. Includes full test suite with pytest.</p>
-    </div>
-    <div class="project">
-      <h3>SS Manhem Chess Club Broadcast Pages</h3>
-      <p>Custom static site generator built with Bash and jq for rendering chess club competition broadcast pages. JSON-driven template engine with live update support, multi-competition builds, and reusable partial templates. No external dependencies beyond core Unix tools.</p>
-    </div>
-  </section>
-
-  <section class="resume-section">
-    <h2>Languages</h2>
-    <ul>
-      <li><strong>Swedish:</strong> Native</li>
-      <li><strong>English:</strong> Fluent</li>
-      <li><strong>German:</strong> Basic</li>
-    </ul>
-  </section>
+	<h2>Interests</h2>
+	<div class="resume-section">
+		<ul>
+			<li>Linux systems</li>
+			<li>Local AI</li>
+			<li>Software development</li>
+			<li>Open-source projects</li>
+		</ul>
+	</div>
 </main>
