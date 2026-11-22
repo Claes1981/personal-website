@@ -40,34 +40,50 @@ describe("content — resume", () => {
     assert.match(resume, new RegExp(`<h1>${site.title}</h1>`));
   });
 
+  it("shows the LIA tagline with dates", () => {
+    assert.match(resume, /Seeking LIA/);
+    assert.match(resume, /January 25 to June 11, 2027/);
+  });
+
   it("has all major sections", () => {
-    assert.match(resume, /<h2>Professional Summary<\/h2>/);
+    assert.match(resume, /<h2>Summary<\/h2>/);
     assert.match(resume, /<h2>Education<\/h2>/);
     assert.match(resume, /<h2>Work Experience<\/h2>/);
-    assert.match(resume, /<h2>Technical Skills<\/h2>/);
-    assert.match(resume, /<h2>Personal Projects<\/h2>/);
+    assert.match(resume, /<h2>Projects<\/h2>/);
+    assert.match(resume, /<h2>Skills/);
     assert.match(resume, /<h2>Languages<\/h2>/);
+    assert.match(resume, /<h2>Interests<\/h2>/);
   });
 
-  it("has internship notice", () => {
-    assert.match(resume, /internship-notice/);
-    assert.match(resume, /January 2027.*June 2027/);
+  it("lists Yrkeshögskolan Campus Mölndal / Yrgo", () => {
+    assert.match(resume, /Yrkeshögskolan Campus Mölndal \/ Yrgo/);
   });
 
-  it("links to education program page", () => {
-    assert.match(
-      resume,
-      /<a\s+href="https:\/\/www\.molndal\.se\/campus-molndal\/utbildningar\/yrkeshogskola\/it-utbildningar\/cloud-developer\.html"/,
-    );
+  it("lists Chalmers BSc program without degree", () => {
+    assert.match(resume, /BSc program, 180 ECTS/);
+    assert.match(resume, /148\.5 of 180 ECTS \(no degree awarded\)/);
   });
 
-  it("has Selected Work section with broadcast links", () => {
-    assert.match(resume, /<h4>Selected Work:<\/h4>/);
-    assert.match(resume, /Rilton Cup/);
-    assert.match(resume, /Jönköping Chess Festival/);
-    assert.match(resume, /Tepe Sigeman & Co/);
-    assert.match(resume, /West Coast Chess Open/);
-    assert.match(resume, /Damallsvenskan/);
+  it("lists work experience at Connect Bus and Learnia Bemanning", () => {
+    assert.match(resume, /Connect Bus/);
+    assert.match(resume, /Learnia Bemanning/);
+  });
+
+  it("lists projects including UrlShortener with link", () => {
+    assert.match(resume, /UrlShortener/);
+    assert.match(resume, /github\.com\/Claes1981\/UrlShortener/);
+    assert.match(resume, /CloudSoft/);
+    assert.match(resume, /TodoApi/);
+    assert.match(resume, /Broadcast Board Tracker/);
+  });
+
+  it("does not mention TypeScript or JavaScript", () => {
+    assert.ok(!resume.includes("TypeScript"));
+    assert.ok(!resume.includes("JavaScript"));
+  });
+
+  it("lists languages with German at A1", () => {
+    assert.match(resume, /A1 \(basic phrases\)/);
   });
 
   it("includes social links partial output", () => {

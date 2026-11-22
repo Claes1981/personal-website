@@ -28,7 +28,6 @@ describe('CSS conventions', () => {
       '--color-bg',
       '--color-bg-card',
       '--color-white',
-      '--color-notice-bg',
       '--color-border',
     ];
     for (const name of expected) {
@@ -76,11 +75,10 @@ describe('CSS — classes used in HTML are defined', () => {
     const missing = [...classNames].filter(
       (cls) => !css.includes(`.${cls}`) && !css.includes(cls)
     );
-    // Structural/semantic classes that don't need explicit CSS rules
-    const allowlisted = new Set([
-      'summary', 'education-item', 'institution', 'course-list',
-      'credits', 'experience-item', 'skills-grid', 'skill-category',
-    ]);
+    // Structural/semantic classes that don't need explicit CSS rules.
+    // Currently every class in the built HTML has a matching CSS rule,
+    // so this set is intentionally empty.
+    const allowlisted = new Set();
     const unexpected = missing.filter((c) => !allowlisted.has(c));
     assert.equal(
       unexpected.length,
