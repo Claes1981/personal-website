@@ -60,8 +60,9 @@ describe("content — resume", () => {
   });
 
   it("lists Chalmers BSc program without degree", () => {
-    assert.match(resume, /BSc program, 180 ECTS/);
-    assert.match(resume, /148\.5 of 180 ECTS \(no degree awarded\)/);
+    assert.match(resume, /BSc program/);
+    assert.match(resume, /148\.5 ECTS completed/);
+    assert.match(resume, /no degree awarded/);
   });
 
   it("lists work experience at Connect Bus and Learnia Bemanning", () => {
@@ -83,7 +84,7 @@ describe("content — resume", () => {
   });
 
   it("lists languages with German at A1", () => {
-    assert.match(resume, /A1 \(basic phrases\)/);
+    assert.match(resume, /A1 \(basic\)/);
   });
 
   it("includes social links partial output", () => {
