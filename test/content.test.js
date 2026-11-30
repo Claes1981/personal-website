@@ -41,7 +41,7 @@ describe("content — resume", () => {
   });
 
   it("shows the LIA tagline with dates", () => {
-    assert.match(resume, /Seeking LIA/);
+    assert.match(resume, /Available for LIA/);
     assert.match(resume, /January 25 to June 11, 2027/);
   });
 
@@ -59,10 +59,9 @@ describe("content — resume", () => {
     assert.match(resume, /Yrkeshögskolan Campus Mölndal \/ Yrgo/);
   });
 
-  it("lists Chalmers BSc program without degree", () => {
+  it("lists Chalmers BSc program with honest completion status", () => {
     assert.match(resume, /BSc program/);
-    assert.match(resume, /148\.5 ECTS completed/);
-    assert.match(resume, /no degree awarded/);
+    assert.match(resume, /148\.5 of 180 ECTS completed \(no degree awarded\)/);
   });
 
   it("lists work experience at Connect Bus and Learnia Bemanning", () => {
@@ -81,6 +80,43 @@ describe("content — resume", () => {
   it("does not mention TypeScript or JavaScript", () => {
     assert.ok(!resume.includes("TypeScript"));
     assert.ok(!resume.includes("JavaScript"));
+  });
+
+  it("contains all required strings from the 2026-11-26 brief DoD", () => {
+    const required = [
+      "Cloud Developer — C#/.NET & Azure",
+      "Available for LIA",
+      "January 25 to June 11, 2027",
+      "Yrkeshögskolan Campus Mölndal / Yrgo",
+      "BSc program",
+      "148.5 of 180 ECTS completed (no degree awarded)",
+      "Connect Bus",
+      "Learnia Bemanning",
+      "ssmanhem.se/broadcast/wccom/26",
+      "Python",
+      "2007 – 2025",
+      "2002 – 2006",
+    ];
+    for (const str of required) {
+      assert.ok(resume.includes(str), `missing required string: ${str}`);
+    }
+  });
+
+  it("contains none of the forbidden strings from the 2026-11-26 brief", () => {
+    const forbidden = [
+      "TypeScript",
+      "JavaScript",
+      "contribute to open",
+      "assignment-tdd-grupp2",
+      "inlamningsuppgift2",
+      "inlamningsuppgift_1",
+      "not implemented",
+      "Seeking LIA",
+      "Cloud Developer Student",
+    ];
+    for (const str of forbidden) {
+      assert.ok(!resume.includes(str), `forbidden string present: ${str}`);
+    }
   });
 
   it("lists languages with German at A1", () => {
