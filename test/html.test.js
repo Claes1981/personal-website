@@ -21,6 +21,10 @@ describe('HTML structure — index', () => {
     assert.match(html, /<link rel="stylesheet" href="\/css\/styles\.css">/);
   });
 
+  it('has charset meta tag', () => {
+    assert.match(html, /<meta charset="UTF-8">/);
+  });
+
   it('has exactly one <main> element', () => {
     const matches = html.match(/<main[\s>]/g);
     assert.equal(matches?.length, 1);
@@ -43,6 +47,21 @@ describe('HTML structure — index', () => {
     assert.match(html, /<footer>[\s\S]*Claes Fransson[\s\S]*<\/footer>/);
   });
 
+  it('footer shows the current year from global data', () => {
+    const year = String(new Date().getFullYear());
+    assert.match(html, new RegExp(`&copy; ${year} `));
+  });
+
+  it('has no <script> tags (CSS-only site)', () => {
+    assert.ok(!/<script[\s>]/.test(html), 'Found a <script> tag in a CSS-only site');
+  });
+
+  it('all divs are properly closed', () => {
+    const opens = (html.match(/<div[\s>]/g) ?? []).length;
+    const closes = (html.match(/<\/div>/g) ?? []).length;
+    assert.equal(opens, closes, `Expected ${opens} closing divs, found ${closes}`);
+  });
+
   it('external links have rel="noopener"', () => {
     const extLinks = html.match(/<a\s+href="https?:[^"]+"[^>]*>/g) ?? [];
     for (const link of extLinks) {
@@ -56,6 +75,10 @@ describe('HTML structure — index', () => {
 
 describe('HTML structure — resume', () => {
   const html = readPage('resume/index.html');
+
+  it('has no <script> tags (CSS-only site)', () => {
+    assert.ok(!/<script[\s>]/.test(html), 'Found a <script> tag in a CSS-only site');
+  });
 
   it('has exactly one <main> element', () => {
     const matches = html.match(/<main[\s>]/g);

@@ -24,6 +24,10 @@ describe("content — index", () => {
     assert.match(home, /<h2>Personal<\/h2>/);
   });
 
+  it("shows the coming-soon placeholder for Personal", () => {
+    assert.match(home, /Coming soon/);
+  });
+
   it("includes social links partial output", () => {
     assert.ok(home.includes(site.social.github));
     assert.ok(home.includes(site.social.linkedin));
@@ -55,13 +59,22 @@ describe("content — resume", () => {
     assert.match(resume, /<h2>Interests<\/h2>/);
   });
 
-  it("lists Yrkeshögskolan Campus Mölndal / Yrgo", () => {
+  it("lists Yrkeshögskolan Campus Mölndal / Yrgo with program dates", () => {
     assert.match(resume, /Yrkeshögskolan Campus Mölndal \/ Yrgo/);
+    assert.match(resume, /August 2025 – June 2027/);
   });
 
-  it("lists Chalmers BSc program with honest completion status", () => {
+  it("links the Cloud Developer program page at molndal.se", () => {
+    assert.match(
+      resume,
+      /molndal\.se\/campus-molndal\/utbildningar\/yrkeshogskola\/it-utbildningar\/cloud-developer\.html/
+    );
+  });
+
+  it("lists Chalmers BSc program with honest completion status and years", () => {
     assert.match(resume, /BSc program/);
     assert.match(resume, /148\.5 of 180 ECTS completed \(no degree awarded\)/);
+    assert.match(resume, /2009 – 2013/);
   });
 
   it("lists work experience at Connect Bus and Learnia Bemanning", () => {
@@ -69,17 +82,62 @@ describe("content — resume", () => {
     assert.match(resume, /Learnia Bemanning/);
   });
 
-  it("lists projects including UrlShortener with link", () => {
+  it("lists the chess IT Technician role with the verified start year", () => {
+    assert.match(resume, /IT Technician — Chess Tournaments/);
+    assert.match(resume, /2010 – present/);
+  });
+
+  it("lists the six Selected Work tournament links", () => {
+    const links = [
+      "youtube.com/playlist?list=PLBL8_dGimOuo-G9cuRs0DkVZ1ymDR2hnH",
+      "youtube.com/playlist?list=PLNbcYATFyjkk",
+      "lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2026/1X75mYa7",
+      "ssmanhem.se/broadcast/wccom/26/",
+      "ssmanhem.se/broadcast/damallsv/26/",
+      "ssmanhem.se/partisandning-over-internet/",
+    ];
+    for (const link of links) {
+      assert.ok(resume.includes(link), `missing Selected Work link: ${link}`);
+    }
+  });
+
+  it("lists all five projects including UrlShortener with link", () => {
     assert.match(resume, /UrlShortener/);
     assert.match(resume, /github\.com\/Claes1981\/UrlShortener/);
     assert.match(resume, /CloudSoft/);
     assert.match(resume, /TodoApi/);
     assert.match(resume, /Broadcast Board Tracker/);
+    assert.match(resume, /SS Manhem Broadcast Pages/);
+  });
+
+  it("lists all six skill categories", () => {
+    const categories = [
+      "Languages",
+      "Frameworks &amp; Technologies",
+      "Cloud &amp; Infrastructure",
+      "Databases",
+      "Testing &amp; Quality",
+      "Tools &amp; Methods",
+    ];
+    for (const cat of categories) {
+      assert.ok(resume.includes(`<h3>${cat}</h3>`), `missing skill category: ${cat}`);
+    }
   });
 
   it("does not mention TypeScript or JavaScript", () => {
     assert.ok(!resume.includes("TypeScript"));
     assert.ok(!resume.includes("JavaScript"));
+  });
+
+  it("keeps the 2026-12 fact-check corrections", () => {
+    const mustContain = ["Technical specialist", "Eleventy", "Cosmos DB", "AKS", "since 2011"];
+    for (const str of mustContain) {
+      assert.ok(resume.includes(str), `missing fact-checked string: ${str}`);
+    }
+    const mustNotContain = ["Technical lead", "Bash/jq", "VM hosting", "power electronics"];
+    for (const str of mustNotContain) {
+      assert.ok(!resume.includes(str), `regressed string present: ${str}`);
+    }
   });
 
   it("contains all required strings from the 2026-11-26 brief DoD", () => {
@@ -119,7 +177,9 @@ describe("content — resume", () => {
     }
   });
 
-  it("lists languages with German at A1", () => {
+  it("lists Swedish native, English B2 and German A1", () => {
+    assert.match(resume, /Swedish: \(native\)/);
+    assert.match(resume, /English: B2 \(independent\)/);
     assert.match(resume, /A1 \(basic\)/);
   });
 
@@ -152,5 +212,13 @@ describe("content — social links consistency", () => {
   it("Email matches site.json", () => {
     assert.ok(home.includes(`mailto:${site.social.email}`));
     assert.ok(resume.includes(`mailto:${site.social.email}`));
+  });
+});
+
+describe("content — both pages", () => {
+  it("footer shows the current year from global data", () => {
+    const year = String(new Date().getFullYear());
+    assert.match(home, new RegExp(`&copy; ${year} `));
+    assert.match(resume, new RegExp(`&copy; ${year} `));
   });
 });
