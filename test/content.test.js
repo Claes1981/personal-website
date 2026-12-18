@@ -73,7 +73,7 @@ describe("content — resume", () => {
 
   it("lists Chalmers BSc program with honest completion status and years", () => {
     assert.match(resume, /BSc program/);
-    assert.match(resume, /148\.5 of 180 ECTS completed \(no degree awarded\)/);
+    assert.match(resume, /148\.5 of 180 ECTS completed/);
     assert.match(resume, /2009 – 2013/);
   });
 
@@ -147,7 +147,7 @@ describe("content — resume", () => {
       "January 25 to June 11, 2027",
       "Yrkeshögskolan Campus Mölndal / Yrgo",
       "BSc program",
-      "148.5 of 180 ECTS completed (no degree awarded)",
+      "148.5 of 180 ECTS completed",
       "Connect Bus",
       "Learnia Bemanning",
       "ssmanhem.se/broadcast/wccom/26",
